@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever With You 💛</title>
+
+<style>
+:root{
+  --bg:#fffaf3;
+  --gold:#d4a017;
+  --soft:#f8e9c9;
+  --accent:#c97b00;
+  --text:#3a2e1f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family: Georgia, serif;
+  background:linear-gradient(to bottom,#fffaf3,#f8e9c9);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* Floating golden particles */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* Intro */
+#intro{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(to bottom,#fffaf3,#f8e9c9);
+  position:fixed;
+  width:100%;
+  z-index:999;
+}
+
+#enterBtn{
+  margin-top:20px;
+  padding:14px 30px;
+  background:var(--gold);
+  color:white;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* Hero */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+h1{
+  font-size:clamp(34px,6vw,60px);
+  color:var(--gold);
+}
+
+.subtitle{margin-top:10px;font-size:18px;opacity:.8}
+.timer{margin-top:20px;color:var(--accent);font-size:20px}
+
+/* Sections */
+section{
+  padding:60px 20px;
+  max-width:900px;
+  margin:auto;
+}
+
+.card{
+  background:var(--soft);
+  padding:25px;
+  border-radius:20px;
+  margin-bottom:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  opacity:0;
+  transform:translateY(40px);
+  transition:.8s ease;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Gallery */
+.gallery img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+  transition:.3s;
+}
+.gallery img:hover{transform:scale(1.04)}
+
+/* Reasons */
+.reason{
+  background:white;
+  padding:12px;
+  border-radius:10px;
+  margin:8px 0;
+  display:none;
+}
+
+/* Final screen */
+#final{
+  text-align:center;
+  padding:80px 20px;
+  font-size:24px;
+  color:var(--gold);
+}
+
+footer{text-align:center;padding:40px;opacity:.6}
+
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div id="intro">
+  <h2>For My Shona Maa 💛</h2>
+  <p>One year. One heartbeat. One forever.</p>
+  <button id="enterBtn">Enter Our Golden World</button>
+</div>
+
+<div class="hero">
+  <h1>Happy Anniversary, Shona Maa</h1>
+  <div class="subtitle">You are the soft sunlight of my life.</div>
+  <div class="timer" id="loveTimer"></div>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio id="bgMusic" src="assets/audio/song.mp3" loop></audio>
+</div>
+
+<section>
+  <h2>How Long We've Been Together</h2>
+  <div class="card" id="togetherTime"></div>
+</section>
+
+<section>
+  <h2>Our Memories</h2>
+  <div class="card gallery">
+    <img src="assets/images/photo1.jpg">
+    <img src="assets/images/photo2.jpg">
+    <img src="assets/images/photo3.jpg">
+  </div>
+</section>
+
+<section>
+  <h2>A Video From My Heart</h2>
+  <div class="card">
+    <video width="100%" controls>
+      <source src="assets/video/ourvideo.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section>
+  <h2>My Voice To You</h2>
+  <div class="card">
+    <audio controls>
+      <source src="assets/audio/voice.mpa" type="audio/mp3">
+    </audio>
+  </div>
+</section>
+
+<section>
+  <h2>A Truth I Learned</h2>
+  <div class="card">
+   I used to think love was only about the beautiful parts — the laughter, the late-night talks, the warmth of your hand in mine. But loving you has taught me something deeper. It has taught me that real love shows itself in patience during misunderstandings, in choosing softness when ego wants to speak louder, in staying when things feel complicated instead of walking away. There were moments when I didn’t fully understand you, and moments when I reacted instead of listening. And in those moments, I realized love isn’t about being right — it’s about being kind. It’s about protecting the bond more than protecting pride. You made me see the parts of myself that needed growth, not by forcing me, but simply by loving me the way you do. And that changed me. I don’t want a love that only survives in comfort; I want the kind that grows stronger through storms. With you, I am learning to pause before I speak, to understand before I judge, to hold you closer instead of pulling away. You are not just someone I love — you are someone who is shaping me into a better man. And if loving you means continuous growth, then I welcome it. Because choosing you isn’t a one-time promise. It’s a daily decision. A quiet, steady, unwavering decision to stand beside you, to respect you, to value you, and to build something that lasts far beyond emotions and moments. I don’t just want to love you when it’s easy. I want to love you responsibly, intentionally, and forever.
+  </div>
+</section>
+
+<section>
+  <h2>Reasons I Love You</h2>
+  <div class="card">
+    <button onclick="showReason()">Reveal Next Reason 💛</button>
+    <div class="reason">You care even when you’re tired.</div>
+    <div class="reason">Your smile fixes my worst days.</div>
+    <div class="reason">You believe in me when I doubt myself.</div>
+    <div class="reason">You feel like home.</div>
+  </div>
+</section>
+
+<section>
+  <h2>একটা চিঠি শুধু তোমার জন্য</h2>
+  <div class="card">
+    শোনা মা,
+তুমি জানো, আমি অনেক কথা মুখে বলতে পারি না। কিন্তু তোমাকে নিয়ে ভাবলে আমার ভেতরে এত কিছু জমে যায় যে শব্দ খুঁজে পাই না। তুমি আমার জীবনে আসার পর বুঝেছি, ভালোবাসা শুধু উত্তেজনা না, শুধু রোম্যান্টিক মুহূর্ত না — ভালোবাসা মানে একটা নিরাপদ জায়গা। আর সেই নিরাপদ জায়গাটা তুমি।
+তোমার সাথে থাকলে পৃথিবীটা অদ্ভুতভাবে শান্ত হয়ে যায়। তোমার কণ্ঠ শুনলে আমার ভেতরের অস্থিরতাগুলো থেমে যায়। তুমি যখন হাসো, আমি সত্যি করে বলছি, আমার সব ক্লান্তি হালকা হয়ে যায়। তোমার চোখের দিকে তাকালে আমি ভবিষ্যৎ দেখতে পাই — কোনো বড় বড় স্বপ্ন না, খুব সাধারণ একটা জীবন… যেখানে আমরা দু’জন পাশাপাশি বসে আছি, ঝগড়া করছি, আবার ঠিকও করে নিচ্ছি, আর দিনের শেষে একই ছাদের নিচে নিশ্চিন্তে ঘুমিয়ে পড়ছি।
+আমাদের মাঝে ভুল হয়েছে, ভুল বোঝাবুঝি হয়েছে, অহংকারও এসেছে কখনো কখনো। কিন্তু একটা জিনিস কখনো বদলায়নি — তোমাকে হারানোর ভয়। আর সেই ভয়টাই আমাকে শিখিয়েছে তোমাকে আরও যত্ন করতে, আরও বুঝতে, আরও ধৈর্য ধরতে। আমি নিখুঁত না, এটা আমি জানি। কিন্তু তোমার জন্য ভালো হতে চাই — এটা আমি নিশ্চিত জানি।
+তুমি আমার ভালোবাসা না শুধু, তুমি আমার অভ্যাস। তুমি আমার দিনের শুরু, তুমি আমার রাতের শেষ চিন্তা। তুমি রাগ করলে আমি ভেতরে ভেঙে যাই, তুমি হাসলে আমি অকারণে হাসি। তোমার ছোট ছোট কথা, তোমার অভিমান, তোমার যত্ন — সব মিলিয়ে তুমি এমন এক মানুষ, যাকে ছাড়া আমার জীবন কল্পনা করা কঠিন না… অসম্ভব।
+শোনা মা, আমি বড় বড় প্রতিশ্রুতি দিতে চাই না। আমি শুধু এটা বলতে চাই — আমি থাকবো। সহজ দিনে থাকবো, কঠিন দিনে থাকবো। যখন তুমি শক্ত থাকবে, তখনও। যখন তুমি দুর্বল থাকবে, তখনও। আমি তোমার পাশে দাঁড়াতে চাই এমনভাবে, যেন তুমি কখনো একা অনুভব না করো।
+আমি চাই, বছর পেরিয়ে দশ বছর, বিশ বছর পরেও আমরা যেন একইভাবে কথা বলি। একইভাবে হাসি। একইভাবে একে অপরকে বেছে নিই।
+তুমি আমার শান্তি। তুমি আমার ঘর।
+আর যদি জীবন আমাকে আবার শুরু করার সুযোগ দেয়, আমি আবারও তোমাকেই বেছে নেবো — কোনো দ্বিধা ছাড়া, কোনো শর্ত ছাড়া।
+শুভ বার্ষিকী, আমার শোনা মা।
+তুমি আমার আজ, আমার আগামী, আর আমার প্রতিটা ভবিষ্যৎ।
+    — তোমার অর্ণব 💛
+  </div>
+</section>
+
+<section id="final">
+  I choose you. Again. And again. And again. 💛  
+  Stay with me forever?
+</section>
+
+<footer>
+Made with endless love by Arnab
+</footer>
+
+<script>
+
+/* ENTER + MUSIC */
+document.getElementById("enterBtn").onclick = ()=>{
+  document.getElementById("intro").style.display="none";
+  document.getElementById("bgMusic").play();
+}
+
+/* TIMER */
+const startDate = new Date("2025-02-27T14:52:00");
+function updateTimer(){
+  const now = new Date();
+  const diff = now - startDate;
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff/(1000*60*60))%24);
+  const m = Math.floor((diff/(1000*60))%60);
+  const s = Math.floor((diff/1000)%60);
+
+  document.getElementById("loveTimer").innerText =
+    d+" days "+h+"h "+m+"m "+s+"s together 💛";
+  document.getElementById("togetherTime").innerText =
+    "It has been "+d+" beautiful days since we started.";
+}
+setInterval(updateTimer,1000);
+
+/* SCROLL ANIMATION */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add("show");
+  });
+},{threshold:.2});
+document.querySelectorAll(".card").forEach(el=>observer.observe(el));
+
+/* REASONS */
+let index=0;
+function showReason(){
+  const reasons=document.querySelectorAll(".reason");
+  if(index<reasons.length){
+    reasons[index].style.display="block";
+    index++;
+  }
+}
+
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<80;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2+1,
+    d:Math.random()*0.5
+  });
+}
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="rgba(212,160,23,0.5)";
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.y-=p.d;
+    if(p.y<0)p.y=canvas.height;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+</script>
+
+</body>
+</html>
